@@ -1,0 +1,87 @@
+All of the launch options we know about or have added
+
+If you want to add one here, just search for `CommandLine()` in all the files
+
+Some of this may be inaccurate and unfinished
+
+X is whatever value you want to put in
+
+|    Command    |  Description  |
+| ------------- | ------------- |
+| -sw <br> -windowed <br> -window <br> -startwindowed | Launch the Engine in Windowed Mode |
+| -full <br> -fullscreen | Launch the Engine in Fullscreen Mode |
+| -w X <br> -width X | Set the Resolution Width |
+| -h X <br> -height X | Set the Resolution Height |
+| -resizing | Supposed to allow the window to be resized, but it doesn't work and vgui doesn't scale properly in it. |
+| -mat_vsync | Turns on VSync |
+| -mat_antialias X | Sets the Number of AA Samples |
+| -mat_aaquality X | Sets the Quality of the Anti Aliasing |
+| -safe | Runs the engine in Windowed, 640x480, no AA, and Default Refresh Rate |
+| -dxlevel X | Sets the DirectX Level |
+| -vproject X | Sets the vproject Directory to what game you put in for it |
+| -game X | Loads the Game in the Directory Given |
+| -basedir X | Sets the Engine Directory |
+| -dxlevel X | Sets the DirectX Level |
+| -allowdebug |  |
+| -tempcontent |  |
+| -steam <br> -steamlocal | Uses filesystem_steam.dll instead of stdio.dll |
+| -adapter |  |
+| -ref |  |
+| -norfs |  |
+| -host |  |
+| -tools | Runs the Internal Engine Tools |
+| -defaultgamedir | Set to HL2 by default |
+| -makereslists |  |
+| -textmode |  |
+| -makedevshots |  |
+| -g15 | Enables LCD keyboard on G15. Support for this in Quiver will go away soon |
+| -nomouse | Don't use the Mouse |
+| -useforcedmparms | Uses the System Mouse Parameters |
+| -noforcemspd | No forced mouse speed |
+| -noforcemaccel | No forced Mouse Acceleration |
+| -bugbait |  |
+| -swapcores | Only is enabled on TF2 for Xbox360, so this will be removed soon |
+| -filmgrain |  |
+| -particles X | something for initbeams() idk |
+| -no_compressed_vvds |  |
+| -dvd |  |
+| -dvddev |  |
+| -HFILE |  |
+| -HPARENT |  |
+| -HCHILD |  |
+| -conheight |  |
+| -fs_log |  |
+| -fs_target |  |
+| -remote | only works in x360 and in dvd_dev mode |
+| -fs_nopreloaddata |  |
+| -noasync | Disables Async I/O (whatever that is) |
+| -unbuffered_io | Only works on X360 or Linux |
+| -port X |  |
+| -maxplayers X |  |
+| +sv_lan X | Turn LAN on or off |
+| +map X | Loads the map given on startup |
+| -insecure |  |
+| -usegh | Loads Third Party DLLS, only has ghostinj.dll added so idk |
+| -noassert |  |
+| -console | Opens the console on startup |
+| -nominidumps |  |
+| -vcrplayback X |  |
+| -vcrrecord X |  |
+| -primarysound |  |
+| -snoforceformat |  |
+| -wavonly |  |
+| -sndcachedebug |  |
+| -makereslists |  |
+| -spewsentences |  |
+| -nosound | Do not Load Audio DLL's |
+| -shadersondemand  | Not entirely sure, haven't tested yet. In a comment in the code it says that it's only used by pc to help tools reduce d3d footprint |
+
+DMXConvert:
+
+|    Command    |  Description  |
+| ------------- | ------------- |
+| -i | Input File |
+| -o | Output File |
+| -if | Input Format |
+| -of | Output Format |
+| -oe | Output Encoding |
