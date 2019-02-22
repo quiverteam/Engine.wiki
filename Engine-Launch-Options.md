@@ -74,7 +74,7 @@ X is whatever value you want to put in
 | -makereslists |  |
 | -spewsentences |  |
 | -nosound | Do not Load Audio DLL's |
-| -shadersondemand  | Not entirely sure, haven't tested yet. In a comment in the code it says that it's only used by pc to help tools reduce d3d footprint |
+| -shadersondemand  | Live Updating Shaders? Helps tools reduce d3d memory, but causes I/O hitches. PC Only. |
 
 DMXConvert:
 
