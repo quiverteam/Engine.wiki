@@ -54,7 +54,7 @@ X is whatever value you want to put in
 | -fs_target |  |
 | -remote | only works in x360 and in dvd_dev mode |
 | -fs_nopreloaddata |  |
-| -noasync | Disables Async I/O (whatever that is) |
+| -noasync | Disables Async I/O, used by the filesystem to load files without stopping the game |
 | -unbuffered_io | Only works on X360 or Linux |
 | -port X |  |
 | -maxplayers X |  |
