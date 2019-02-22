@@ -24,7 +24,7 @@ X is whatever value you want to put in
 | -dxlevel X | Sets the DirectX Level |
 | -allowdebug |  |
 | -tempcontent |  |
-| -steam <br> -steamlocal | Uses filesystem_steam.dll instead of stdio.dll |
+| -steam <br> -steamlocal | Uses filesystem_steam.dll instead of filesystem_stdio.dll |
 | -adapter |  |
 | -ref |  |
 | -norfs |  |
