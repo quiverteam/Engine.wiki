@@ -1,7 +1,3 @@
-# Material System and Shader Functions
-
-***
-
 ### Normal Functions
 
 |   Function                             | Returns |   Purpose   |
