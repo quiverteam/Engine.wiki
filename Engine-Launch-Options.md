@@ -75,7 +75,7 @@ X is whatever value you want to put in
 | -spewsentences |  |
 | -nosound | Do not Load Audio DLL's |
 | -shadersondemand  | Live Updating Shaders? Helps tools reduce d3d memory, but causes I/O hitches. PC Only. |
-| -gameui | (NOT FINISHED) Supposed to use the gameui.dll that will be in the game/bin folder |
+| -gameui | Use the Mod gameui.dll in the game/bin folder |
 
 DMXConvert:
 
