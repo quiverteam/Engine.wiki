@@ -1,5 +1,3 @@
-# Credits
-
 | Project | Author | Description or Purpose |
 | :--: | :--: | :-- |
 | [Source 2007 Tweaked] | Juesto | The Origin of this project |
