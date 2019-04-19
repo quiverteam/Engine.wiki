@@ -14,11 +14,10 @@ sudo chown <USER> * -R
 cd steam-runtime
 ./setup.sh
 ```
+Now set the arch as i386, and select yes for the remaining question prompts.
+
 # Installing GPerf with Aptitude
 ```bash
 sudo apt install gperf:i386
 ```
-
-Now set the arch as i386, and select yes for the remaining question prompts.
-
 ## That's all!
