@@ -20,4 +20,9 @@ Now set the arch as i386, and select yes for the remaining question prompts.
 ```bash
 sudo apt install gperf:i386
 ```
+
+# Generating Project Files
+Project files can be generated using `CreatePosixProjects.sh` in the root source directory. By default, VPC creates codelite projects and makefiles, but we provide another script `CreateVSCodeProjects.sh` which will generate VS Code workspace files for all VPC projects. 
+Note: This script depends on the project makefiles actually existing, so run `CreatePosixProjects.sh` before `CreateVSCodeProjects.sh`
+
 ## That's all!
