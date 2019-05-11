@@ -8,7 +8,8 @@ X is whatever value you want to put in
 
 |    Command    |  Description  |
 | ------------- | ------------- |
-| -sw <br> -windowed <br> -window <br> -startwindowed | Launch the Engine in Windowed Mode |
+| -sw <br> -windowed <br> -window <br> -startwindowed | Launch the engine in windowed mode |
+| -noborder | Start the engine without a window border when launching in windowed mode |
 | -full <br> -fullscreen | Launch the Engine in Fullscreen Mode |
 | -w X <br> -width X | Set the Resolution Width |
 | -h X <br> -height X | Set the Resolution Height |
