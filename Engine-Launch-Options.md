@@ -8,12 +8,12 @@ X is whatever value you want to put in
 
 |    Command    |  Description  |
 | ------------- | ------------- |
-| -sw <br> -windowed <br> -window <br> -startwindowed | Launch the engine in windowed mode |
-| -noborder | Start the engine without a window border when launching in windowed mode |
-| -full <br> -fullscreen | Launch the Engine in Fullscreen Mode |
+| -sw <br> -windowed <br> -window <br> -startwindowed | Run in windowed mode |
+| -noborder | Disable the window border when launching in windowed mode |
+| -full <br> -fullscreen | Run in Fullscreen Mode |
 | -w X <br> -width X | Set the Resolution Width |
 | -h X <br> -height X | Set the Resolution Height |
-| -resizing | Supposed to allow the window to be resized, but it doesn't work and vgui doesn't scale properly in it. |
+| -resizing | Supposed to allow the window to be resized, but it doesn't work and vgui doesn't scale properly in it. I imagine this would be similar to gold source's window resizing |
 | -mat_vsync | Turns on VSync |
 | -mat_antialias X | Sets the Number of AA Samples |
 | -mat_aaquality X | Sets the Quality of the Anti Aliasing |
