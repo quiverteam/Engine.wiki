@@ -16,13 +16,32 @@ cd steam-runtime
 ```
 Now set the arch as i386, and select yes for the remaining question prompts.
 
-# Installing GPerf with Aptitude
+# Installing GPerf
+For Debian-based systems run the following to install gperftools:
 ```bash
 sudo apt install gperf:i386
 ```
+If you're using an arch-based distro, install gperftools using this:
+```bash
+sudo pacman -Sy gperftools
+```
+However, for arch-based systems you might need to use the AUR to install gperftools 32-bit (as source only runs on 32-bit for now).
 
-# Generating Project Files
+# Generating Project Files (With VPC)
 Project files can be generated using `CreatePosixProjects.sh` in the root source directory. By default, VPC creates codelite projects and makefiles, but we provide another script `CreateVSCodeProjects.sh` which will generate VS Code workspace files for all VPC projects. 
 Note: This script depends on the project makefiles actually existing, so run `CreatePosixProjects.sh` before `CreateVSCodeProjects.sh`
+
+# Generating Project Files and Building with CMake
+Firstly, create your build dir and configure the project:
+```bash
+mkdir build && cd build
+cd build 
+cmake ../ -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 <your options here>
+# See cmake ../ --help for a full list of options
+```
+Next, build it!
+```bash
+make -j4 install
+```
 
 ## That's all!
