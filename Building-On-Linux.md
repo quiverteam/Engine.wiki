@@ -32,14 +32,16 @@ Project files can be generated using `CreatePosixProjects.sh` in the root source
 Note: This script depends on the project makefiles actually existing, so run `CreatePosixProjects.sh` before `CreateVSCodeProjects.sh`
 
 # Generating Project Files and Building with CMake
-Firstly, create your build dir and configure the project:
+Configuring with CMake is a bit more difficult since you need to do it manually.
+The standard convention is to create a directory named build where you will invoke CMake from. Run the following commands from Quiver/src
 ```bash
 mkdir build && cd build
-cd build 
-cmake ../ -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 <your options here>
-# See cmake ../ --help for a full list of options
 ```
-Next, build it!
+To build for 32-bit platforms, you'll need to provide CMake with two arguments, `-DCMAKE_C_FLAGS=-m32` `-DCMAKE_CXX_FLAGS=-m32`. This will tell CMake to build Quiver for 32-bit platforms. If you configure the project without those flags and want to reconfigure with them, you need to completely remove the build directory and start over. Here's an example of how to configure the project for a 32-bit build:
+```bash
+cmake ../ -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32
+```
+Now you can build the engine. To speed it up, pass the -j command with the number of jobs you'd like to build the engine with.
 ```bash
 make -j4 install
 ```
