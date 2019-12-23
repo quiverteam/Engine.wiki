@@ -3,11 +3,11 @@
 ## Commits
 Commits should be formatted like this:
 ```
-[Feature] Commit Message
+[Project] Commit Message
 ```
 So, for example:
 ```
-[Posix-Support] Remove old X360 code and disable Win32-only code.
+[tier0] Remove old X360 code and disable Win32-only code.
 ```
 
 ## Issues
