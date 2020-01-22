@@ -1,6 +1,6 @@
 # What You'll Need
-In order to build Quiver on Linux you will need the steam-runtime, which will provide the necessary tools for building Quiver. In the future, Quiver will be updated to use a newer version of GCC, and thus these instructions will be obsolete. However, for now, you will need the GCC 4.8 toolchain the steam runtime installs.
-In addition, you'll need to install gperf for libtcmalloc_minimal.
+In order to build Quiver on Linux you will need the steam-runtime, which will provide the necessary tools for building Quiver. In the future, Quiver will use a newer versionf of GCC, and thus these instructions will be obsolete. However, for now, you will need the GCC 4.8 toolchain that the steam runtime comes with.
+In addition, you'll need to install gperf for libtcmalloc_minimal (this is covered later in the article).
 
 # Commands To Install Steam Runtime
 ```bash
@@ -16,8 +16,9 @@ cd steam-runtime
 ```
 Now set the arch as i386, and select yes for the remaining question prompts.
 
-# Installing GPerf
-For Debian-based systems run the following to install gperftools:
+# Installing the required packages
+Quiver requires libtcmalloc_minimal to build, which is a memory allocator. You'll also need some tools such as `cmake`, and an OpenGL driver.
+You can install gperf tools (which includes tcmalloc_minimal) on a Debian system with:
 ```bash
 sudo apt install gperf:i386
 ```
@@ -27,7 +28,11 @@ sudo pacman -Sy gperftools
 ```
 However, for arch-based systems you might need to use the AUR to install gperftools 32-bit (as source only runs on 32-bit for now).
 
+You will also need an OpenGL driver for your system, which is most likely installed already. To be sure, run the command `ls /usr/include/GL | grep gl` and check if `gl.h` shows up. If not, you dont have an OpenGL driver installed and you'll need to do that.
+
 # Generating Project Files (With VPC)
+This method of compiling the engine on Linux is deprecated as we've mostly replaced VPC with CMake.
+
 Project files can be generated using `CreatePosixProjects.sh` in the root source directory. By default, VPC creates codelite projects and makefiles, but we provide another script `CreateVSCodeProjects.sh` which will generate VS Code workspace files for all VPC projects. 
 Note: This script depends on the project makefiles actually existing, so run `CreatePosixProjects.sh` before `CreateVSCodeProjects.sh`
 
@@ -42,6 +47,16 @@ To build for 32-bit platforms, you'll need to provide CMake with two arguments, 
 cmake ../ -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32
 ```
 Now you can build the engine. To speed it up, pass the -j command with the number of jobs you'd like to build the engine with.
+```bash
+make -j4
+```
+
+If you want to automatically install the binaries, you'll need to point CMake to the top of your install. (The top folder of your install should include the following folders: `bin`, `core`, `mod_xxx`). To do this, run the following command:
+```bash
+cmake ../ -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 -DCMAKE_INSTALL_PREFIX=~/Desktop/Projects/Quiver/game # Replace the last path with your install directory.
+```
+
+Now, you can build and install with:
 ```bash
 make -j4 install
 ```
