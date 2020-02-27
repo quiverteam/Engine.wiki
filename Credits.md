@@ -1,4 +1,4 @@
-| Project | Author | Description or Purpose |
+| Project | Author | Usage/Purpose |
 | :--: | :--: | :-- |
 | [Source 2007 Tweaked] | Juest | The Origin of this project |
 | [G-String 2013] | Eyaura <br> Biohazard | Using some of the shadow mapping improvements, and CSM |
