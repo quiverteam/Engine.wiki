@@ -1,6 +1,6 @@
 | Project | Author | Description or Purpose |
 | :--: | :--: | :-- |
-| [Source 2007 Tweaked] | Juesto | The Origin of this project |
+| [Source 2007 Tweaked] | Juest | The Origin of this project |
 | [G-String 2013] | Eyaura <br> Biohazard | Using some of the shadow mapping improvements
 | [C17: EP1] | Gear Studios | Using the lightmapped phong implementation
 | Alien Swarm SDK | Valve | A lot of improvements that will be used from this, too many to list |
