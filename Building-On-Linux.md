@@ -61,4 +61,17 @@ Now, you can build and install with:
 make -j4 install
 ```
 
-## That's all!
+## Cross Compiling for Windows
+
+You can use Mingw-w64 to cross compile Quiver for Windows. The same procedure as above pretty much.
+```bash
+mkdir build && cd build
+
+cmake ../ -DCMAKE_C_COMPILER=/usr/i686-mingw-w64/bin/gcc -DCMAKE_CXX_COMPILER=/usr/i686-mingw-w64/bin/g++ -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 -DCMAKE_INSTALL_PREFIX=~/Desktop/Projects/Quiver/game -DUNIX_CROSS=ON
+```
+
+The `UNIX_CROSS` flag passed to cmake will tell it to enable all Windows-specific code. 
+
+As per usual, `CMAKE_C_COMPILER` and `CMAKE_CXX_COMPILER` should be set to your Mingw compilers.
+
+Just as before, you can run `make -j4 && make install` to build it.
