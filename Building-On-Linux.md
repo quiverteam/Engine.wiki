@@ -1,7 +1,7 @@
 # Building On Linux
 This page will detail how to build Quiver on Linux. The procedure is pretty straight forward, and the most difficult part is installing packages. When the Linux port is finished, I will complete my work on the Quiver-Runtime, which should ease building across multiple Linux distros. For now, the Quiver-Runtime is basically useless because I'm able to build Quiver without worrying about 
 
-**DISCLAIMER**: The Linux port of Quiver is NOT finished, and many things WILL NOT build. Right now, if you want to run Quiver on Linux, you'll need to cross compile it for Windows (using Mingw), and run it through Wine, which works decently well. (See the section on Mingw compiling)
+**DISCLAIMER**: The Linux port of Quiver is NOT finished, and many things WILL NOT build. Right now, if you want to run Quiver on Linux, you'll need to cross compile it for Windows (using Mingw), and run it through Wine. This is also in progress though, but it should work in a couple of months. (See the section on Mingw compiling)
 
 ## Installing the required packages
 Quiver requires libtcmalloc_minimal to build, which is a memory allocator. You'll also need some tools such as `cmake`, and an OpenGL driver.
