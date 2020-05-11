@@ -1,22 +1,9 @@
-# What You'll Need
-In order to build Quiver on Linux you will need the steam-runtime, which will provide the necessary tools for building Quiver. In the future, Quiver will use a newer versionf of GCC, and thus these instructions will be obsolete. However, for now, you will need the GCC 4.8 toolchain that the steam runtime comes with.
-In addition, you'll need to install gperf for libtcmalloc_minimal (this is covered later in the article).
+# Building On Linux
+This page will detail how to build Quiver on Linux. The procedure is pretty straight forward, and the most difficult part is installing packages. When the Linux port is finished, I will complete my work on the Quiver-Runtime, which should ease building across multiple Linux distros. For now, the Quiver-Runtime is basically useless because I'm able to build Quiver without worrying about 
 
-# Commands To Install Steam Runtime
-```bash
-cd /
-sudo mkdir valve
-cd valve
-sudo wget http://media.steampowered.com/client/runtime/steam-runtime-sdk_latest.tar.xz
-sudo tar xvf steam-runtime-sdk_latest.tar.xz
-sudo mv steam-runtime-sdk_2013-09-05 steam-runtime
-sudo chown <USER> * -R
-cd steam-runtime
-./setup.sh
-```
-Now set the arch as i386, and select yes for the remaining question prompts.
+**DISCLAIMER**: The Linux port of Quiver is NOT finished, and many things WILL NOT build. Right now, if you want to run Quiver on Linux, you'll need to cross compile it for Windows (using Mingw), and run it through Wine, which works decently well. (See the section on Mingw compiling)
 
-# Installing the required packages
+## Installing the required packages
 Quiver requires libtcmalloc_minimal to build, which is a memory allocator. You'll also need some tools such as `cmake`, and an OpenGL driver.
 You can install gperf tools (which includes tcmalloc_minimal) on a Debian system with:
 ```bash
@@ -30,13 +17,7 @@ However, for arch-based systems you might need to use the AUR to install gperfto
 
 You will also need an OpenGL driver for your system, which is most likely installed already. To be sure, run the command `ls /usr/include/GL | grep gl` and check if `gl.h` shows up. If not, you dont have an OpenGL driver installed and you'll need to do that.
 
-# Generating Project Files (With VPC)
-This method of compiling the engine on Linux is deprecated as we've mostly replaced VPC with CMake.
-
-Project files can be generated using `CreatePosixProjects.sh` in the root source directory. By default, VPC creates codelite projects and makefiles, but we provide another script `CreateVSCodeProjects.sh` which will generate VS Code workspace files for all VPC projects. 
-Note: This script depends on the project makefiles actually existing, so run `CreatePosixProjects.sh` before `CreateVSCodeProjects.sh`
-
-# Generating Project Files and Building with CMake
+## Generating Project Files and Building with CMake
 Configuring with CMake is a bit more difficult since you need to do it manually.
 The standard convention is to create a directory named build where you will invoke CMake from. Run the following commands from Quiver/src
 ```bash
@@ -74,4 +55,10 @@ The `UNIX_CROSS` flag passed to cmake will tell it to enable all Windows-specifi
 
 As per usual, `CMAKE_C_COMPILER` and `CMAKE_CXX_COMPILER` should be set to your Mingw compilers.
 
-Just as before, you can run `make -j4 && make install` to build it.
+Just as before, you can run `make -j4 && make install` to install and build it.
+
+## Generating Project Files (With VPC) [DEPRECATED]
+This method of compiling the engine on Linux is deprecated as we've mostly replaced VPC with CMake.
+
+Project files can be generated using `CreatePosixProjects.sh` in the root source directory. By default, VPC creates codelite projects and makefiles, but we provide another script `CreateVSCodeProjects.sh` which will generate VS Code workspace files for all VPC projects. 
+Note: This script depends on the project makefiles actually existing, so run `CreatePosixProjects.sh` before `CreateVSCodeProjects.sh`
